@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/E-commerce.iml" filepath="$PROJECT_DIR$/.idea/E-commerce.iml" />
+      <module fileurl="file://$PROJECT_DIR$/E-commerenceApp/E-commerenceApp.iml" filepath="$PROJECT_DIR$/E-commerenceApp/E-commerenceApp.iml" />
+    </modules>
+  </component>
+</project>
