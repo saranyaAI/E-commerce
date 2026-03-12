@@ -1,26 +1,25 @@
 import java.util.*;
-
 public class Ecommerence {
 
-    static HashMap<String, Integer> stock = new HashMap<>();
+    static HashMap<String, Integer> tickets = new HashMap<>();
     static Queue<Integer> waitingList = new LinkedList<>();
 
-    public static void checkStock(String product) {
-        int available = stock.getOrDefault(product, 0);
-        System.out.println("checkStock(\"" + product + "\") → " + available + " units available");
+    public static void checkTickets(String concert) {
+        int available = tickets.getOrDefault(concert, 0);
+        System.out.println("checkTickets(\"" + concert + "\") → " + available + " tickets available");
     }
 
-    public static void purchaseItem(String product, int userId) {
+    public static void bookTicket(String concert, int userId) {
 
-        int available = stock.getOrDefault(product, 0);
+        int available = tickets.getOrDefault(concert, 0);
 
         if (available > 0) {
 
-            stock.put(product, available - 1);
+            tickets.put(concert, available - 1);
 
             System.out.println(
-                    "purchaseItem(\"" + product + "\", userId=" + userId +
-                            ") → Success, " + (available - 1) + " units remaining"
+                    "bookTicket(\"" + concert + "\", userId=" + userId +
+                            ") → Booking Success, " + (available - 1) + " tickets remaining"
             );
 
         } else {
@@ -28,7 +27,7 @@ public class Ecommerence {
             waitingList.add(userId);
 
             System.out.println(
-                    "purchaseItem(\"" + product + "\", userId=" + userId +
+                    "bookTicket(\"" + concert + "\", userId=" + userId +
                             ") → Added to waiting list, position #" + waitingList.size()
             );
         }
@@ -36,17 +35,17 @@ public class Ecommerence {
 
     public static void main(String[] args) {
 
-        stock.put("IPHONE15_256GB", 100);
+        tickets.put("AR_RAHMAN_CONCERT", 5);
 
-        checkStock("IPHONE15_256GB");
+        checkTickets("AR_RAHMAN_CONCERT");
 
-        purchaseItem("IPHONE15_256GB", 12345);
-        purchaseItem("IPHONE15_256GB", 67890);
+        bookTicket("AR_RAHMAN_CONCERT", 101);
+        bookTicket("AR_RAHMAN_CONCERT", 102);
+        bookTicket("AR_RAHMAN_CONCERT", 103);
+        bookTicket("AR_RAHMAN_CONCERT", 104);
+        bookTicket("AR_RAHMAN_CONCERT", 105);
 
-        for (int i = 0; i < 98; i++) {
-            purchaseItem("IPHONE15_256GB", 20000 + i);
-        }
-
-        purchaseItem("IPHONE15_256GB", 99999);
+        // Tickets finished
+        bookTicket("AR_RAHMAN_CONCERT", 106);
     }
 }
